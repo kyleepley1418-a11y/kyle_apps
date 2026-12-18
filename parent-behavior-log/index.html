@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#16202a" />
+  <meta name="description" content="Offline-first personal behavior episode logger for parents. All data stays locally on your device." />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Behavior Log" />
+  <title>Parent Behavior Log</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <div class="app-shell">
+    <!-- Top App Bar -->
+    <header class="top-bar">
+      <div class="top-bar-left">
+        <button
+          id="btn-back"
+          type="button"
+          class="icon-btn hidden"
+          aria-label="Back to home"
+        >
+          &#8592; Back
+        </button>
+        <div class="brand-block">
+          <h1 id="header-title" class="app-title">Parent Behavior Log</h1>
+          <span class="privacy-badge" aria-label="Offline and local storage only">
+            Local only &middot; No cloud
+          </span>
+        </div>
+      </div>
+
+      <nav class="top-bar-actions" aria-label="App navigation">
+        <button
+          id="btn-open-settings"
+          type="button"
+          class="icon-btn"
+          aria-label="Open settings"
+        >
+          Settings
+        </button>
+      </nav>
+    </header>
+
+    <!-- Main Content Area -->
+    <main id="main-content" class="main-content" tabindex="-1">
+      <!-- VIEW 1: HOME SCREEN -->
+      <section id="view-home" class="view active" aria-labelledby="home-heading">
+        <h2 id="home-heading" class="sr-only">Quick Log Home</h2>
+
+        <!-- Today's Local Summary -->
+        <div class="summary-card" aria-live="polite">
+          <div class="summary-stat">
+            <span class="summary-label">Today's Episodes</span>
+            <strong id="today-count" class="summary-value">0</strong>
+          </div>
+          <div class="summary-divider" aria-hidden="true"></div>
+          <div class="summary-stat">
+            <span class="summary-label">Last Logged</span>
+            <strong id="today-last" class="summary-value summary-time">None today</strong>
+          </div>
+        </div>
+
+        <!-- Giant One-Handed Quick-Log Button -->
+        <div class="hero-action-wrap">
+          <button
+            id="btn-log-episode"
+            type="button"
+            class="hero-log-btn"
+            aria-describedby="hero-log-hint"
+          >
+            <span class="hero-log-icon" aria-hidden="true">+</span>
+            <span class="hero-log-text">Log Episode</span>
+            <span id="hero-log-hint" class="hero-log-sub">
+              Saves timestamp right away
+            </span>
+          </button>
+        </div>
+
+        <p class="home-tip">
+          Tap <strong>Log Episode</strong> the moment an episode starts. Everything on the next screen is optional.
+        </p>
+
+        <footer class="medical-footer" role="note">
+          <p id="footer-disclaimer-text"></p>
+        </footer>
+      </section>
+
+      <!-- VIEW 2: QUICK-LOG / EDIT EPISODE SCREEN -->
+      <section id="view-quick-log" class="view hidden" aria-labelledby="quick-log-heading">
+        <div class="quick-log-banner">
+          <div>
+            <h2 id="quick-log-heading" class="section-page-title">Quick Details (Optional)</h2>
+            <p id="saved-timestamp-label" class="timestamp-pill" aria-live="polite">
+              Timestamp saved
+            </p>
+          </div>
+          <button
+            id="btn-discard-draft"
+            type="button"
+            class="text-danger-btn"
+            aria-label="Discard this episode"
+          >
+            Discard
+          </button>
+          <button
+            id="btn-delete-episode"
+            type="button"
+            class="text-danger-btn hidden"
+            aria-label="Delete this episode"
+          >
+            Delete
+          </button>
+        </div>
+
+        <form id="quick-log-form" class="quick-log-form" novalidate>
+          <!-- Editable Date/Time (shown when editing an existing episode) -->
+          <fieldset id="edit-datetime-wrap" class="chip-fieldset hidden">
+            <legend class="fieldset-legend">Date &amp; Time</legend>
+            <div class="datetime-row">
+              <div class="datetime-field">
+                <label for="edit-episode-date" class="field-label">Date</label>
+                <input id="edit-episode-date" type="date" class="text-input" />
+              </div>
+              <div class="datetime-field">
+                <label for="edit-episode-time" class="field-label">Time</label>
+                <input id="edit-episode-time" type="time" class="text-input" />
+              </div>
+            </div>
+          </fieldset>
+          <!-- Triggers -->
+          <fieldset id="fieldset-triggers" class="chip-fieldset">
+            <legend class="fieldset-legend">Trigger <span class="legend-hint">(tap any)</span></legend>
+            <div id="chips-triggers" class="chip-grid" role="group" aria-label="Triggers"></div>
+            <div id="other-triggers-wrap" class="other-input-wrap hidden">
+              <label for="other-triggers-input" class="sr-only">Other trigger details</label>
+              <input
+                id="other-triggers-input"
+                type="text"
+                class="text-input"
+                maxlength="80"
+                placeholder="Short trigger note (optional)"
+              />
+            </div>
+          </fieldset>
+
+          <!-- Behavior Type -->
+          <fieldset id="fieldset-behaviors" class="chip-fieldset">
+            <legend class="fieldset-legend">Behavior <span class="legend-hint">(tap any)</span></legend>
+            <div id="chips-behaviors" class="chip-grid" role="group" aria-label="Behavior types"></div>
+            <div id="other-behaviors-wrap" class="other-input-wrap hidden">
+              <label for="other-behaviors-input" class="sr-only">Other behavior details</label>
+              <input
+                id="other-behaviors-input"
+                type="text"
+                class="text-input"
+                maxlength="80"
+                placeholder="Short behavior note (optional)"
+              />
+            </div>
+          </fieldset>
+
+          <!-- Duration -->
+          <fieldset id="fieldset-durations" class="chip-fieldset">
+            <legend class="fieldset-legend">Duration <span class="legend-hint">(tap one)</span></legend>
+            <div id="chips-durations" class="chip-grid" role="group" aria-label="Duration"></div>
+          </fieldset>
+
+          <!-- Intervention -->
+          <fieldset id="fieldset-interventions" class="chip-fieldset">
+            <legend class="fieldset-legend">Intervention <span class="legend-hint">(tap any)</span></legend>
+            <div id="chips-interventions" class="chip-grid" role="group" aria-label="Interventions"></div>
+            <div id="other-interventions-wrap" class="other-input-wrap hidden">
+              <label for="other-interventions-input" class="sr-only">Other intervention details</label>
+              <input
+                id="other-interventions-input"
+                type="text"
+                class="text-input"
+                maxlength="80"
+                placeholder="Short intervention note (optional)"
+              />
+            </div>
+          </fieldset>
+
+          <!-- Intensity 1 to 5 -->
+          <fieldset id="fieldset-intensity" class="chip-fieldset">
+            <legend class="fieldset-legend">Intensity <span class="legend-hint">(1 mild &ndash; 5 severe)</span></legend>
+            <div id="intensity-group" class="intensity-grid" role="group" aria-label="Episode intensity from 1 to 5"></div>
+          </fieldset>
+
+          <!-- Optional Notes -->
+          <fieldset id="fieldset-notes" class="chip-fieldset">
+            <legend class="fieldset-legend">Notes <span class="legend-hint">(optional)</span></legend>
+            <label for="episode-notes-input" class="sr-only">Episode notes</label>
+            <textarea
+              id="episode-notes-input"
+              class="text-input notes-textarea"
+              rows="2"
+              maxlength="300"
+              placeholder="Optional context or notes..."
+            ></textarea>
+          </fieldset>
+
+          <!-- Sticky Save Bar -->
+          <div class="sticky-save-bar">
+            <button id="btn-save-episode" type="submit" class="primary-save-btn">
+              Save Episode
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- VIEW 2B: EPISODE LIST (NEWEST FIRST) -->
+      <section id="view-episodes" class="view hidden" aria-labelledby="episodes-heading">
+        <div class="episodes-header">
+          <h2 id="episodes-heading" class="section-page-title">Episode History</h2>
+          <p id="episodes-count-label" class="settings-subtitle" aria-live="polite">
+            0 episodes
+          </p>
+        </div>
+
+        <!-- Date Range Filter Bar -->
+        <div class="filter-card" role="region" aria-label="Filter episodes by date range">
+          <div id="episode-filter-presets" class="filter-presets" role="group" aria-label="Date range presets">
+            <button type="button" class="filter-pill active" data-range="all" aria-pressed="true">All</button>
+            <button type="button" class="filter-pill" data-range="today" aria-pressed="false">Today</button>
+            <button type="button" class="filter-pill" data-range="7d" aria-pressed="false">7 Days</button>
+            <button type="button" class="filter-pill" data-range="30d" aria-pressed="false">30 Days</button>
+            <button type="button" class="filter-pill" data-range="custom" aria-pressed="false">Custom</button>
+          </div>
+
+          <div id="custom-date-range-wrap" class="custom-date-row hidden">
+            <div class="datetime-field">
+              <label for="filter-date-from" class="field-label">From</label>
+              <input id="filter-date-from" type="date" class="text-input compact-input" />
+            </div>
+            <div class="datetime-field">
+              <label for="filter-date-to" class="field-label">To</label>
+              <input id="filter-date-to" type="date" class="text-input compact-input" />
+            </div>
+          </div>
+        </div>
+
+        <div id="episodes-list" class="episodes-list" aria-live="polite"></div>
+      </section>
+
+      <!-- VIEW 3: TREND DASHBOARD -->
+      <section id="view-trends" class="view hidden" aria-labelledby="trends-heading">
+        <div class="episodes-header">
+          <h2 id="trends-heading" class="section-page-title">Trend Dashboard</h2>
+          <p id="trends-range-summary" class="settings-subtitle" aria-live="polite">
+            Last 30 days
+          </p>
+        </div>
+
+        <!-- Date Range Picker (7, 30, 90 days, custom) -->
+        <div class="filter-card" role="region" aria-label="Trend date range">
+          <div id="trends-filter-presets" class="filter-presets" role="group" aria-label="Trend date presets">
+            <button type="button" class="filter-pill" data-range="7d" aria-pressed="false">7 Days</button>
+            <button type="button" class="filter-pill active" data-range="30d" aria-pressed="true">30 Days</button>
+            <button type="button" class="filter-pill" data-range="90d" aria-pressed="false">90 Days</button>
+            <button type="button" class="filter-pill" data-range="custom" aria-pressed="false">Custom</button>
+          </div>
+          <div id="trends-custom-date-wrap" class="custom-date-row hidden">
+            <div class="datetime-field">
+              <label for="trends-date-from" class="field-label">From</label>
+              <input id="trends-date-from" type="date" class="text-input compact-input" />
+            </div>
+            <div class="datetime-field">
+              <label for="trends-date-to" class="field-label">To</label>
+              <input id="trends-date-to" type="date" class="text-input compact-input" />
+            </div>
+          </div>
+        </div>
+
+        <!-- KPI Strip -->
+        <div class="kpi-grid" aria-live="polite">
+          <div class="kpi-card">
+            <span class="summary-label">Episodes</span>
+            <strong id="kpi-total-episodes" class="kpi-value">0</strong>
+          </div>
+          <div class="kpi-card">
+            <span class="summary-label">Avg / Day</span>
+            <strong id="kpi-avg-day" class="kpi-value">0</strong>
+          </div>
+          <div class="kpi-card">
+            <span class="summary-label">Avg Intensity</span>
+            <strong id="kpi-avg-intensity" class="kpi-value">&mdash;</strong>
+          </div>
+        </div>
+
+        <!-- Episodes Per Day / Per Week Bar Chart -->
+        <div class="chart-card">
+          <div class="chart-card-header">
+            <h3 class="chart-title">Episodes Over Time</h3>
+            <div id="bar-granularity-toggle" class="segmented-toggle" role="group" aria-label="Bar chart grouping">
+              <button type="button" class="seg-btn active" data-granularity="day" aria-pressed="true">Per Day</button>
+              <button type="button" class="seg-btn" data-granularity="week" aria-pressed="false">Per Week</button>
+            </div>
+          </div>
+          <div id="trends-med-legend" class="med-legend hidden">
+            <span class="med-dot" aria-hidden="true"></span>
+            <span>Dashed yellow markers show medication dose times</span>
+          </div>
+          <div class="chart-canvas-wrap">
+            <canvas id="chart-episodes-bar" aria-label="Episodes per day or week bar chart" role="img"></canvas>
+          </div>
+        </div>
+
+        <!-- Average Intensity Over Time Line Chart -->
+        <div class="chart-card">
+          <div class="chart-card-header">
+            <h3 class="chart-title">Average Intensity (1&ndash;5)</h3>
+          </div>
+          <div class="chart-canvas-wrap">
+            <canvas id="chart-intensity-line" aria-label="Average intensity over time line chart" role="img"></canvas>
+          </div>
+        </div>
+
+        <!-- Time-of-Day Heat Map -->
+        <div class="chart-card">
+          <div class="chart-card-header">
+            <h3 class="chart-title">Time-of-Day Heat Map</h3>
+          </div>
+          <p id="heatmap-peak-label" class="chart-caption"></p>
+          <div class="heatmap-canvas-wrap">
+            <canvas id="chart-time-heatmap" aria-label="Time of day heat map by hour and weekday" role="img"></canvas>
+          </div>
+        </div>
+
+        <!-- Top Triggers -->
+        <div class="chart-card">
+          <h3 class="chart-title">Top Triggers</h3>
+          <div id="top-triggers-list" class="ranked-list"></div>
+        </div>
+
+        <!-- Interventions Followed by Shorter Episodes -->
+        <div class="chart-card">
+          <h3 class="chart-title">Interventions &amp; Episode Duration</h3>
+          <p class="chart-caption">
+            Sorted by shortest average episode duration when both duration and intervention were logged (correlation only).
+          </p>
+          <div id="interventions-short-list" class="ranked-list"></div>
+        </div>
+      </section>
+
+      <!-- VIEW 4: MEDICATIONS & SIDE EFFECTS -->
+      <section id="view-meds" class="view hidden" aria-labelledby="meds-heading">
+        <div class="episodes-header">
+          <h2 id="meds-heading" class="section-page-title">Medications &amp; Side Effects</h2>
+          <p class="meds-safety-note" role="note">
+            Manual parent log only. This app never suggests doses or medication changes. Always follow your pediatrician&rsquo;s guidance.
+          </p>
+        </div>
+
+        <!-- Sub-tabs: Meds vs Side Effects -->
+        <div id="meds-subtabs" class="segmented-toggle full-width-toggle" role="tablist" aria-label="Medication or side effect log">
+          <button
+            id="subtab-meds-btn"
+            type="button"
+            role="tab"
+            class="seg-btn active"
+            data-subtab="meds"
+            aria-selected="true"
+          >
+            Medications
+          </button>
+          <button
+            id="subtab-sideeffects-btn"
+            type="button"
+            role="tab"
+            class="seg-btn"
+            data-subtab="sideeffects"
+            aria-selected="false"
+          >
+            Side Effects
+          </button>
+        </div>
+
+        <!-- PANEL A: MEDICATIONS -->
+        <div id="panel-meds" class="meds-panel" role="tabpanel" aria-labelledby="subtab-meds-btn">
+          <form id="med-form" class="chart-card form-stack" novalidate>
+            <div class="chart-card-header">
+              <h3 id="med-form-title" class="chart-title">Log Medication Given</h3>
+              <button id="btn-med-cancel-edit" type="button" class="secondary-btn hidden">Cancel Edit</button>
+            </div>
+
+            <div class="form-field">
+              <label for="med-name-input" class="field-label">Medication Name <span aria-hidden="true">*</span></label>
+              <input id="med-name-input" type="text" class="text-input" maxlength="80" required placeholder="e.g., Guanfacine" />
+            </div>
+
+            <div class="form-field">
+              <label for="med-dose-input" class="field-label">Dose</label>
+              <input id="med-dose-input" type="text" class="text-input" maxlength="40" placeholder="e.g., 1 mg (entered by parent)" />
+            </div>
+
+            <div class="datetime-row">
+              <div class="datetime-field">
+                <label for="med-date-input" class="field-label">Date Given</label>
+                <input id="med-date-input" type="date" class="text-input" required />
+              </div>
+              <div class="datetime-field">
+                <label for="med-time-input" class="field-label">Time Given</label>
+                <input id="med-time-input" type="time" class="text-input" required />
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="med-notes-input" class="field-label">Prescriber Notes (optional)</label>
+              <textarea id="med-notes-input" class="text-input notes-textarea" rows="2" maxlength="300" placeholder="Prescriber instructions or notes..."></textarea>
+            </div>
+
+            <div class="form-actions-row">
+              <button id="btn-save-med" type="submit" class="primary-save-btn">Save Medication Log</button>
+            </div>
+          </form>
+
+          <h3 class="subsection-title">Saved Medication Logs</h3>
+          <div id="meds-list" class="episodes-list" aria-live="polite"></div>
+        </div>
+
+        <!-- PANEL B: SIDE EFFECTS -->
+        <div id="panel-sideeffects" class="meds-panel hidden" role="tabpanel" aria-labelledby="subtab-sideeffects-btn">
+          <form id="sideeffect-form" class="chart-card form-stack" novalidate>
+            <div class="chart-card-header">
+              <h3 id="se-form-title" class="chart-title">Log Side Effect</h3>
+              <button id="btn-se-cancel-edit" type="button" class="secondary-btn hidden">Cancel Edit</button>
+            </div>
+
+            <div class="datetime-row">
+              <div class="datetime-field">
+                <label for="se-date-input" class="field-label">Date</label>
+                <input id="se-date-input" type="date" class="text-input" required />
+              </div>
+              <div class="datetime-field">
+                <label for="se-time-input" class="field-label">Time</label>
+                <input id="se-time-input" type="time" class="text-input" required />
+              </div>
+            </div>
+
+            <div class="form-field">
+              <span class="field-label">Side Effect Type</span>
+              <div id="se-type-chips" class="chip-grid" role="group" aria-label="Side effect type"></div>
+              <div id="se-other-wrap" class="other-input-wrap hidden">
+                <label for="se-other-input" class="sr-only">Other side effect details</label>
+                <input id="se-other-input" type="text" class="text-input" maxlength="80" placeholder="Describe other side effect" />
+              </div>
+            </div>
+
+            <div class="form-field">
+              <span class="field-label">Severity (1 mild &ndash; 5 severe)</span>
+              <div id="se-severity-group" class="intensity-grid" role="group" aria-label="Side effect severity 1 to 5"></div>
+            </div>
+
+            <div class="form-field">
+              <label for="se-notes-input" class="field-label">Notes (optional)</label>
+              <textarea id="se-notes-input" class="text-input notes-textarea" rows="2" maxlength="300" placeholder="Context or observations..."></textarea>
+            </div>
+
+            <div class="form-actions-row">
+              <button id="btn-save-se" type="submit" class="primary-save-btn">Save Side Effect</button>
+            </div>
+          </form>
+
+          <h3 class="subsection-title">Saved Side-Effect Logs</h3>
+          <div id="sideeffects-list" class="episodes-list" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- VIEW 5: PEDIATRICIAN REPORT -->
+      <section id="view-report" class="view hidden" aria-labelledby="report-heading">
+        <div class="episodes-header">
+          <h2 id="report-heading" class="section-page-title">Pediatrician Report (PDF)</h2>
+          <p class="settings-subtitle">
+            Generates a clean summary PDF on your device. Only your child&rsquo;s first initial is included.
+          </p>
+        </div>
+
+        <div class="chart-card form-stack">
+          <div class="form-field">
+            <label for="report-child-initial" class="field-label">Child&rsquo;s First Initial Only</label>
+            <input
+              id="report-child-initial"
+              type="text"
+              class="text-input initial-input"
+              maxlength="1"
+              autocomplete="off"
+              placeholder="e.g., M"
+            />
+          </div>
+
+          <div class="form-field">
+            <span class="field-label">Report Date Range</span>
+            <div id="report-filter-presets" class="filter-presets" role="group" aria-label="Report date range presets">
+              <button type="button" class="filter-pill" data-range="7d" aria-pressed="false">7 Days</button>
+              <button type="button" class="filter-pill active" data-range="30d" aria-pressed="true">30 Days</button>
+              <button type="button" class="filter-pill" data-range="90d" aria-pressed="false">90 Days</button>
+              <button type="button" class="filter-pill" data-range="custom" aria-pressed="false">Custom</button>
+            </div>
+            <div id="report-custom-date-wrap" class="custom-date-row hidden">
+              <div class="datetime-field">
+                <label for="report-date-from" class="field-label">From</label>
+                <input id="report-date-from" type="date" class="text-input compact-input" />
+              </div>
+              <div class="datetime-field">
+                <label for="report-date-to" class="field-label">To</label>
+                <input id="report-date-to" type="date" class="text-input compact-input" />
+              </div>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="report-questions-input" class="field-label">Questions for the Doctor</label>
+            <textarea
+              id="report-questions-input"
+              class="text-input notes-textarea"
+              rows="3"
+              maxlength="800"
+              placeholder="Type questions to discuss at the appointment..."
+            ></textarea>
+          </div>
+
+          <div id="report-preview-counts" class="report-preview-box" aria-live="polite">
+            Loading report summary...
+          </div>
+
+          <button id="btn-generate-pdf" type="button" class="primary-save-btn">
+            Generate &amp; Share / Download PDF
+          </button>
+        </div>
+
+        <footer class="medical-footer" role="note">
+          <p id="report-footer-disclaimer"></p>
+        </footer>
+      </section>
+
+      <!-- VIEW 6: SETTINGS -->
+      <section id="view-settings" class="view hidden" aria-labelledby="settings-heading">
+        <div class="settings-header">
+          <h2 id="settings-heading" class="section-page-title">Settings</h2>
+          <p class="settings-subtitle">
+            Customize appearance, quick-log chips, privacy lock, demo data, and local backups.
+          </p>
+        </div>
+
+        <!-- Theme Toggle -->
+        <div class="settings-card">
+          <div class="settings-card-header">
+            <h3 class="settings-card-title">Appearance</h3>
+            <button
+              id="btn-toggle-theme"
+              type="button"
+              class="secondary-btn"
+              aria-pressed="false"
+            >
+              Switch to Light Mode
+            </button>
+          </div>
+          <p id="theme-status-label" class="settings-disclaimer">
+            Dark mode is active (default).
+          </p>
+        </div>
+
+        <!-- Optional 4-Digit App Lock -->
+        <div class="settings-card">
+          <div class="settings-card-header">
+            <h3 class="settings-card-title">4-Digit App Lock</h3>
+            <span id="pin-status-badge" class="intensity-badge">Off</span>
+          </div>
+          <p class="settings-disclaimer">
+            Require a 4-digit PIN when opening the app on this device.
+          </p>
+          <div class="settings-btn-row">
+            <button id="btn-setup-pin" type="button" class="secondary-action-btn">
+              Set 4-Digit PIN
+            </button>
+            <button id="btn-disable-pin" type="button" class="text-danger-btn hidden">
+              Disable PIN
+            </button>
+          </div>
+        </div>
+
+        <!-- Export / Import JSON Backup -->
+        <div class="settings-card">
+          <h3 class="settings-card-title">Local JSON Backup</h3>
+          <p class="settings-disclaimer">
+            Save a portable backup file of all episodes, medications, side effects, and settings, or restore one from this device.
+          </p>
+          <div class="settings-btn-row">
+            <button id="btn-export-json" type="button" class="secondary-action-btn">
+              Export JSON Backup
+            </button>
+            <button id="btn-import-json" type="button" class="secondary-action-btn">
+              Import JSON Backup
+            </button>
+            <input
+              id="input-import-json"
+              type="file"
+              accept="application/json,.json"
+              class="sr-only"
+              aria-label="Choose JSON backup file to import"
+            />
+          </div>
+        </div>
+
+        <!-- Demo Data -->
+        <div class="settings-card">
+          <h3 class="settings-card-title">Demo Data (30 Days)</h3>
+          <p class="settings-disclaimer">
+            Load 30 days of clearly fake sample episodes, meds, and side effects to preview charts and reports. Clearing demo data keeps your real logs intact.
+          </p>
+          <div class="settings-btn-row">
+            <button id="btn-load-demo" type="button" class="secondary-action-btn">
+              Load Demo Data
+            </button>
+            <button id="btn-clear-demo" type="button" class="text-danger-btn">
+              Clear Demo Data
+            </button>
+          </div>
+        </div>
+
+        <!-- Chip Lists -->
+        <h3 class="subsection-title">Quick-Log Chip Lists</h3>
+        <div id="chip-editor-container" class="chip-editor-list"></div>
+
+        <!-- Danger Zone: Clear All Data -->
+        <div class="settings-card danger-zone-card">
+          <h3 class="settings-card-title">Clear All Local Data</h3>
+          <p class="settings-disclaimer">
+            Permanently delete every episode, medication, side effect, and setting stored in this browser. Requires two confirmations.
+          </p>
+          <div class="settings-btn-row">
+            <button id="btn-clear-all-data" type="button" class="danger-action-btn">
+              Clear All Data
+            </button>
+          </div>
+        </div>
+
+        <div class="settings-card">
+          <h3 class="settings-card-title">About &amp; Medical Disclaimer</h3>
+          <p id="settings-disclaimer-text" class="settings-disclaimer"></p>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Tab Navigation -->
+    <nav id="bottom-nav" class="bottom-nav" aria-label="Primary sections">
+      <button
+        id="nav-tab-home"
+        type="button"
+        class="bottom-nav-btn active"
+        aria-current="page"
+      >
+        <span class="bottom-nav-icon" aria-hidden="true">+</span>
+        <span>Log</span>
+      </button>
+      <button
+        id="nav-tab-episodes"
+        type="button"
+        class="bottom-nav-btn"
+      >
+        <span class="bottom-nav-icon" aria-hidden="true">&#9776;</span>
+        <span>Episodes</span>
+      </button>
+      <button
+        id="nav-tab-trends"
+        type="button"
+        class="bottom-nav-btn"
+      >
+        <span class="bottom-nav-icon" aria-hidden="true">&#9636;</span>
+        <span>Trends</span>
+      </button>
+      <button
+        id="nav-tab-meds"
+        type="button"
+        class="bottom-nav-btn"
+      >
+        <span class="bottom-nav-icon" aria-hidden="true">&#9877;</span>
+        <span>Meds</span>
+      </button>
+      <button
+        id="nav-tab-report"
+        type="button"
+        class="bottom-nav-btn"
+      >
+        <span class="bottom-nav-icon" aria-hidden="true">&#128196;</span>
+        <span>Report</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Undo Snackbar (5 seconds after saving) -->
+  <div
+    id="undo-snackbar"
+    class="snackbar hidden"
+    role="status"
+    aria-live="polite"
+    aria-atomic="true"
+  >
+    <span id="snackbar-message" class="snackbar-msg">Episode saved</span>
+    <button id="btn-undo-save" type="button" class="snackbar-action">Undo</button>
+    <div id="snackbar-progress" class="snackbar-progress" aria-hidden="true"></div>
+  </div>
+
+  <!-- Confirm Delete Modal -->
+  <div
+    id="confirm-delete-modal"
+    class="modal-backdrop hidden"
+    role="alertdialog"
+    aria-modal="true"
+    aria-labelledby="confirm-delete-title"
+    aria-describedby="confirm-delete-body"
+  >
+    <div class="modal-card">
+      <h2 id="confirm-delete-title" class="modal-title">Delete this episode?</h2>
+      <p id="confirm-delete-body" class="modal-body"></p>
+      <div class="modal-actions">
+        <button id="btn-cancel-delete" type="button" class="secondary-action-btn">
+          Cancel
+        </button>
+        <button id="btn-confirm-delete" type="button" class="danger-action-btn">
+          Yes, Delete
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Double-Confirm Clear All Data Modal -->
+  <div
+    id="clear-all-modal"
+    class="modal-backdrop hidden"
+    role="alertdialog"
+    aria-modal="true"
+    aria-labelledby="clear-all-title"
+    aria-describedby="clear-all-body"
+  >
+    <div class="modal-card">
+      <h2 id="clear-all-title" class="modal-title">Clear all local data?</h2>
+      <p id="clear-all-body" class="modal-body"></p>
+      <div class="modal-actions">
+        <button id="btn-clear-all-cancel" type="button" class="secondary-action-btn">
+          Cancel
+        </button>
+        <button id="btn-clear-all-next" type="button" class="danger-action-btn">
+          Continue
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4-Digit PIN Setup / Unlock Modal -->
+  <div
+    id="pin-modal"
+    class="modal-backdrop hidden"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="pin-modal-title"
+  >
+    <div class="modal-card pin-modal-card">
+      <h2 id="pin-modal-title" class="modal-title">Enter 4-Digit PIN</h2>
+      <p id="pin-modal-subtitle" class="modal-privacy-note">
+        Enter your 4-digit PIN to unlock Parent Behavior Log.
+      </p>
+      <div id="pin-dots" class="pin-dots" aria-live="polite" aria-label="PIN digits entered: 0 of 4">
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+      </div>
+      <p id="pin-error-msg" class="pin-error hidden" role="alert"></p>
+      <div id="pin-keypad" class="pin-keypad" role="group" aria-label="PIN numeric keypad">
+        <button type="button" class="pin-key" data-digit="1">1</button>
+        <button type="button" class="pin-key" data-digit="2">2</button>
+        <button type="button" class="pin-key" data-digit="3">3</button>
+        <button type="button" class="pin-key" data-digit="4">4</button>
+        <button type="button" class="pin-key" data-digit="5">5</button>
+        <button type="button" class="pin-key" data-digit="6">6</button>
+        <button type="button" class="pin-key" data-digit="7">7</button>
+        <button type="button" class="pin-key" data-digit="8">8</button>
+        <button type="button" class="pin-key" data-digit="9">9</button>
+        <button type="button" class="pin-key pin-key-fn" data-action="clear">Clear</button>
+        <button type="button" class="pin-key" data-digit="0">0</button>
+        <button type="button" class="pin-key pin-key-fn" data-action="back" aria-label="Backspace">&#9003;</button>
+      </div>
+      <button id="btn-pin-cancel" type="button" class="secondary-action-btn pin-cancel-btn hidden">
+        Cancel
+      </button>
+    </div>
+  </div>
+
+  <!-- First-Launch Medical Disclaimer Modal -->
+  <div
+    id="disclaimer-modal"
+    class="modal-backdrop hidden"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="disclaimer-modal-title"
+    aria-describedby="disclaimer-modal-body"
+  >
+    <div class="modal-card">
+      <h2 id="disclaimer-modal-title" class="modal-title">Welcome to Parent Behavior Log</h2>
+      <p id="disclaimer-modal-body" class="modal-body"></p>
+      <p class="modal-privacy-note">
+        All entries are stored strictly on your device in local browser storage. Nothing is uploaded or shared.
+      </p>
+      <button id="btn-accept-disclaimer" type="button" class="primary-save-btn">
+        I Understand &mdash; Continue
+      </button>
+    </div>
+  </div>
+
+  <script src="./vendor/chart.umd.min.js"></script>
+  <script src="./vendor/jspdf.umd.min.js"></script>
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

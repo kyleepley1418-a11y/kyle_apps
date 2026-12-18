@@ -2,6 +2,10 @@
 
 Newest entries first. Agents: add an entry after every build (see AGENTS.md).
 
+## 2026-12-17 — parent-behavior-log
+- **What changed:** Added the offline-first Parent Behavior Log PWA (IndexedDB on the device, local Chart.js and jsPDF, trends, medication log, pediatrician PDF export, and 30-day demo data). Removed unused Cordova stubs. Service worker cache cleanup only drops this app's old caches.
+- **Live link:** https://kyleepley1418-a11y.github.io/kyle_apps/parent-behavior-log/
+
 ## 2026-12-18 — hello-world
 - **What changed:** Added crisp PNG icons (192, 512, and a 512 maskable) and pointed the manifest, page icons, and service worker cache at them so Android Chrome can install the app from Add to Home Screen.
 - **Live link:** https://kyleepley1418-a11y.github.io/kyle_apps/hello-world/
