@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#4f46e5">
+<title>Kyle's Apps</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: #f5f5fa; color: #1a1a2e; }
+  @media (prefers-color-scheme: dark) { body { background: #12121c; color: #eee; } .card { background: #1e1e2e !important; } }
+  header { background: #4f46e5; color: #fff; padding: 24px 16px; }
+  h1 { margin: 0; font-size: 1.6rem; }
+  main { padding: 16px; max-width: 640px; margin: 0 auto; }
+  ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+  .card { display: block; background: #fff; border-radius: 14px; padding: 18px 16px; text-decoration: none; color: inherit; box-shadow: 0 1px 4px rgba(0,0,0,.08); min-height: 48px; }
+  .card strong { display: block; font-size: 1.15rem; color: #4f46e5; }
+  .card span { font-size: .95rem; opacity: .8; }
+</style>
+</head>
+<body>
+<header><h1>Kyle's Apps</h1><p>Tap an app, then use "Add to Home Screen" to install it.</p></header>
+<main>
+  <ul id="apps">
+    <!-- Add one <li> per app. Keep this list in sync with the app folders. -->
+    <li><a class="card" href="./hello-world/"><strong>Hello World</strong><span>Starter app that proves the pipeline works.</span></a></li>
+  </ul>
+</main>
+</body>
+</html>
