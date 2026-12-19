@@ -2,6 +2,10 @@
 
 Newest entries first. Agents: add an entry after every build (see AGENTS.md).
 
+## 2026-12-19 — iep-meeting-prep
+- **What changed:** Added the offline-first IEP Meeting Prep PWA (IndexedDB on the device, local jsPDF, one-page PDF export). First visit starts blank; fictional S.T. sample data loads only from Settings. Added Open Graph/Twitter preview tags, a privacy footer, a maskable icon, and service-worker cache cleanup that only drops this app's old caches.
+- **Live link:** https://kyleepley1418-a11y.github.io/kyle_apps/iep-meeting-prep/
+
 ## 2026-12-17 — parent-behavior-log
 - **What changed:** Added the offline-first Parent Behavior Log PWA (IndexedDB on the device, local Chart.js and jsPDF, trends, medication log, pediatrician PDF export, and 30-day demo data). Removed unused Cordova stubs. Service worker cache cleanup only drops this app's old caches.
 - **Live link:** https://kyleepley1418-a11y.github.io/kyle_apps/parent-behavior-log/
