@@ -2,6 +2,10 @@
 
 Newest entries first. Agents: add an entry after every build (see AGENTS.md).
 
+## 2026-12-19 — antique-lister
+- **What changed:** Added the Antique Lister PWA (snap antique photos, draft Whatnot listings with Gemini Vision, export Whatnot CSV, photo ZIP, and two-phone JSON batches). Applied iPhone/iOS Safari PWA fixes: camera + Photo Library file picker, iOS status-bar meta, 180×180 apple-touch-icon, notch safe-area header padding, 16px form fields, Web Share export fallback, and empty-MIME/HEIC photo handling. Service worker cache is `antique-lister-v2`.
+- **Live link:** https://kyleepley1418-a11y.github.io/kyle_apps/antique-lister/
+
 ## 2026-12-19 — iep-meeting-prep
 - **What changed:** Added the offline-first IEP Meeting Prep PWA (IndexedDB on the device, local jsPDF, one-page PDF export). First visit starts blank; fictional S.T. sample data loads only from Settings. Added Open Graph/Twitter preview tags, a privacy footer, a maskable icon, and service-worker cache cleanup that only drops this app's old caches.
 - **Live link:** https://kyleepley1418-a11y.github.io/kyle_apps/iep-meeting-prep/
