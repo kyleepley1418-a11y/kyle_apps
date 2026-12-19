@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#183446" />
+  <meta name="description" content="Offline-first personal observation tool and one-page summary builder for IEP meetings. All data stays locally on your device." />
+  <meta property="og:title" content="IEP Meeting Prep" />
+  <meta property="og:description" content="Offline-first IEP meeting organizer with one-page PDF export. Notes stay on your device." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://kyleepley1418-a11y.github.io/kyle_apps/iep-meeting-prep/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="IEP Meeting Prep" />
+  <meta name="twitter:description" content="Offline-first IEP meeting organizer with one-page PDF export. Notes stay on your device." />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="IEP Prep" />
+  <title>IEP Meeting Prep</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <div class="app-shell">
+    <!-- Top App Bar -->
+    <header class="top-bar">
+      <div class="top-bar-left">
+        <button id="btn-back" type="button" class="icon-btn hidden" aria-label="Back">
+          &#8592; Back
+        </button>
+        <div class="brand-block">
+          <h1 id="header-title" class="app-title">IEP Meeting Prep</h1>
+          <span class="privacy-badge">Local only &middot; Initials only &middot; Offline</span>
+        </div>
+      </div>
+      <div class="top-bar-actions">
+        <button id="btn-open-settings" type="button" class="icon-btn" aria-label="Open settings">
+          Settings
+        </button>
+      </div>
+    </header>
+
+    <main id="main-content" class="main-content" tabindex="-1">
+      <!-- VIEW 1: FAST OBSERVATION ENTRY -->
+      <section id="view-observe" class="view active" aria-labelledby="observe-heading">
+        <div class="page-intro">
+          <h2 id="observe-heading" class="section-page-title">Quick Observation</h2>
+          <p class="page-subtitle">
+            Log a classroom or home observation in under 30 seconds. Student initials only.
+          </p>
+        </div>
+
+        <form id="obs-form" class="card form-stack" novalidate>
+          <div class="card-header-row">
+            <h3 id="obs-form-title" class="card-title">New Observation</h3>
+            <button id="btn-obs-cancel-edit" type="button" class="secondary-btn hidden">
+              Cancel Edit
+            </button>
+          </div>
+
+          <div class="two-col-row">
+            <div class="form-field">
+              <label for="obs-date-input" class="field-label">Date</label>
+              <input id="obs-date-input" type="date" class="text-input" required />
+            </div>
+            <div class="form-field">
+              <label for="obs-initials-input" class="field-label">
+                Student Initials <span aria-hidden="true">*</span>
+              </label>
+              <input
+                id="obs-initials-input"
+                type="text"
+                class="text-input"
+                maxlength="12"
+                autocomplete="off"
+                placeholder="e.g., S.T."
+                required
+              />
+            </div>
+          </div>
+
+          <p id="obs-initials-error" class="field-error hidden" role="alert"></p>
+
+          <!-- Setting Chips -->
+          <fieldset class="chip-fieldset">
+            <legend class="fieldset-legend">Setting</legend>
+            <div id="obs-setting-chips" class="chip-grid" role="group" aria-label="Observation setting"></div>
+            <div id="obs-other-setting-wrap" class="other-input-wrap hidden">
+              <label for="obs-other-setting-input" class="sr-only">Other setting</label>
+              <input
+                id="obs-other-setting-input"
+                type="text"
+                class="text-input"
+                maxlength="50"
+                placeholder="Describe other setting (optional)"
+              />
+            </div>
+          </fieldset>
+
+          <!-- Behavior or skill observed -->
+          <div class="form-field">
+            <label for="obs-behavior-input" class="field-label">
+              Behavior or Skill Observed <span aria-hidden="true">*</span>
+            </label>
+            <input
+              id="obs-behavior-input"
+              type="text"
+              class="text-input"
+              maxlength="160"
+              required
+              placeholder="Short description (e.g., Read 2 paragraphs smoothly)"
+            />
+          </div>
+
+          <!-- Mapped IEP Goal -->
+          <fieldset class="chip-fieldset">
+            <legend class="fieldset-legend">Mapped IEP Goal</legend>
+            <div id="obs-goal-chips" class="chip-grid goal-chip-grid" role="group" aria-label="Mapped IEP goal"></div>
+          </fieldset>
+
+          <!-- Rating 1 to 5 -->
+          <fieldset class="chip-fieldset">
+            <legend class="fieldset-legend">
+              Independence Rating <span class="hint-inline">(1 = lots of support, 5 = independent)</span>
+            </legend>
+            <div id="obs-rating-group" class="rating-grid" role="group" aria-label="Rating from 1 to 5"></div>
+          </fieldset>
+
+          <!-- Optional Notes -->
+          <div class="form-field">
+            <label for="obs-notes-input" class="field-label">
+              Notes <span class="hint-inline">(optional)</span>
+            </label>
+            <textarea
+              id="obs-notes-input"
+              class="text-input notes-textarea"
+              rows="2"
+              maxlength="300"
+              placeholder="Supports used, context, or what helped..."
+            ></textarea>
+          </div>
+
+          <div class="obs-submit-row">
+            <button id="btn-save-obs" type="submit" class="primary-btn">
+              Save Observation
+            </button>
+            <button id="btn-delete-obs" type="button" class="text-danger-btn hidden">
+              Delete Observation
+            </button>
+          </div>
+        </form>
+
+        <footer class="iep-footer" role="note">
+          <p id="obs-footer-disclaimer"></p>
+        </footer>
+      </section>
+
+      <!-- VIEW 2: NOTES GROUPED BY GOAL -->
+      <section id="view-summary" class="view hidden" aria-labelledby="summary-heading">
+        <div class="page-intro">
+          <h2 id="summary-heading" class="section-page-title">Notes by IEP Goal</h2>
+          <p id="summary-count-label" class="page-subtitle" aria-live="polite">
+            0 observations
+          </p>
+        </div>
+
+        <!-- Filters: Student Initials + Date Range -->
+        <div class="card filter-card" role="region" aria-label="Filter observations">
+          <div class="form-field">
+            <label for="summary-initials-filter" class="field-label">Student Initials</label>
+            <select id="summary-initials-filter" class="text-input compact-input">
+              <option value="ALL">All Students</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <span class="field-label">Date Range</span>
+            <div id="summary-date-presets" class="filter-presets" role="group" aria-label="Date range presets">
+              <button type="button" class="filter-pill active" data-range="all" aria-pressed="true">All</button>
+              <button type="button" class="filter-pill" data-range="7d" aria-pressed="false">7 Days</button>
+              <button type="button" class="filter-pill" data-range="30d" aria-pressed="false">30 Days</button>
+              <button type="button" class="filter-pill" data-range="90d" aria-pressed="false">90 Days</button>
+              <button type="button" class="filter-pill" data-range="custom" aria-pressed="false">Custom</button>
+            </div>
+            <div id="summary-custom-dates" class="two-col-row hidden">
+              <div class="form-field">
+                <label for="summary-date-from" class="field-label">From</label>
+                <input id="summary-date-from" type="date" class="text-input compact-input" />
+              </div>
+              <div class="form-field">
+                <label for="summary-date-to" class="field-label">To</label>
+                <input id="summary-date-to" type="date" class="text-input compact-input" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="grouped-goals-container" class="card-list" aria-live="polite"></div>
+
+        <div class="summary-pdf-cta">
+          <button id="btn-quick-pdf" type="button" class="primary-btn">
+            Create One-Page Summary PDF
+          </button>
+        </div>
+
+        <footer class="iep-footer" role="note">
+          <p id="summary-footer-disclaimer"></p>
+        </footer>
+      </section>
+
+      <!-- VIEW 3: OPEN QUESTIONS -->
+      <section id="view-questions" class="view hidden" aria-labelledby="questions-heading">
+        <div class="page-intro">
+          <h2 id="questions-heading" class="section-page-title">Open Questions</h2>
+          <p class="page-subtitle">
+            Keep a running list of questions for the IEP team and check them off as they are answered.
+          </p>
+        </div>
+
+        <form id="question-form" class="card form-stack" novalidate>
+          <div class="card-header-row">
+            <h3 id="question-form-title" class="card-title">Add Question</h3>
+            <button id="btn-question-cancel-edit" type="button" class="secondary-btn hidden">
+              Cancel Edit
+            </button>
+          </div>
+
+          <div class="form-field">
+            <label for="question-text-input" class="field-label">
+              Question for the Team <span aria-hidden="true">*</span>
+            </label>
+            <textarea
+              id="question-text-input"
+              class="text-input notes-textarea"
+              rows="2"
+              maxlength="300"
+              required
+              placeholder="e.g., What reading supports can we try both at school and home?"
+            ></textarea>
+          </div>
+
+          <div class="form-field">
+            <label for="question-goal-select" class="field-label">
+              Related IEP Goal <span class="hint-inline">(optional)</span>
+            </label>
+            <select id="question-goal-select" class="text-input compact-input">
+              <option value="">General / Not tied to one goal</option>
+            </select>
+          </div>
+
+          <button id="btn-save-question" type="submit" class="primary-btn">
+            Add Question
+          </button>
+        </form>
+
+        <h3 class="subsection-title">Questions List</h3>
+        <div id="questions-list" class="card-list" aria-live="polite"></div>
+
+        <footer class="iep-footer" role="note">
+          <p id="questions-footer-disclaimer"></p>
+        </footer>
+      </section>
+
+      <!-- VIEW 4: IEP GOALS SETUP -->
+      <section id="view-goals" class="view hidden" aria-labelledby="goals-heading">
+        <div class="page-intro">
+          <h2 id="goals-heading" class="section-page-title">IEP Goals Setup</h2>
+          <p class="page-subtitle">
+            Add, edit, and reorder the goals you want to track. Use short labels for fast entry.
+          </p>
+        </div>
+
+        <form id="goal-form" class="card form-stack" novalidate>
+          <div class="card-header-row">
+            <h3 id="goal-form-title" class="card-title">Add IEP Goal</h3>
+            <button id="btn-goal-cancel-edit" type="button" class="secondary-btn hidden">
+              Cancel Edit
+            </button>
+          </div>
+
+          <div class="form-field">
+            <label for="goal-label-input" class="field-label">
+              Short Goal Label <span aria-hidden="true">*</span>
+            </label>
+            <input
+              id="goal-label-input"
+              type="text"
+              class="text-input"
+              maxlength="60"
+              required
+              placeholder="e.g., Reading fluency, Staying on task, Asking for help"
+            />
+          </div>
+
+          <div class="form-field">
+            <label for="goal-full-input" class="field-label">
+              Full Goal Text <span class="hint-inline">(optional)</span>
+            </label>
+            <textarea
+              id="goal-full-input"
+              class="text-input notes-textarea"
+              rows="2"
+              maxlength="400"
+              placeholder="Optional wording from the IEP document (do not include school names or IDs)..."
+            ></textarea>
+          </div>
+
+          <button id="btn-save-goal" type="submit" class="primary-btn">
+            Save Goal
+          </button>
+        </form>
+
+        <h3 class="subsection-title">Your IEP Goals</h3>
+        <div id="goals-list" class="card-list" aria-live="polite"></div>
+
+        <footer class="iep-footer" role="note">
+          <p id="goals-footer-disclaimer"></p>
+        </footer>
+      </section>
+
+      <!-- VIEW 5: ONE-PAGE SUMMARY PDF -->
+      <section id="view-pdf" class="view hidden" aria-labelledby="pdf-heading">
+        <div class="page-intro">
+          <h2 id="pdf-heading" class="section-page-title">One-Page Summary PDF</h2>
+          <p class="page-subtitle">
+            Generates a single printable page with student initials, date range, goal averages, trends, example notes, open questions, and the IEP-team disclaimer.
+          </p>
+        </div>
+
+        <div class="card form-stack">
+          <div class="form-field">
+            <label for="pdf-initials-select" class="field-label">Student Initials</label>
+            <select id="pdf-initials-select" class="text-input compact-input">
+              <option value="ALL">All Students</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <span class="field-label">Date Range</span>
+            <div id="pdf-date-presets" class="filter-presets" role="group" aria-label="PDF date presets">
+              <button type="button" class="filter-pill active" data-range="all" aria-pressed="true">All</button>
+              <button type="button" class="filter-pill" data-range="7d" aria-pressed="false">7 Days</button>
+              <button type="button" class="filter-pill" data-range="30d" aria-pressed="false">30 Days</button>
+              <button type="button" class="filter-pill" data-range="90d" aria-pressed="false">90 Days</button>
+              <button type="button" class="filter-pill" data-range="custom" aria-pressed="false">Custom</button>
+            </div>
+            <div id="pdf-custom-dates" class="two-col-row hidden">
+              <div class="form-field">
+                <label for="pdf-date-from" class="field-label">From</label>
+                <input id="pdf-date-from" type="date" class="text-input compact-input" />
+              </div>
+              <div class="form-field">
+                <label for="pdf-date-to" class="field-label">To</label>
+                <input id="pdf-date-to" type="date" class="text-input compact-input" />
+              </div>
+            </div>
+          </div>
+
+          <div id="pdf-preview-box" class="preview-box" aria-live="polite">
+            Loading summary preview...
+          </div>
+
+          <button id="btn-generate-pdf" type="button" class="primary-btn">
+            One-Tap Create &amp; Share / Download PDF
+          </button>
+        </div>
+
+        <footer class="iep-footer" role="note">
+          <p id="pdf-footer-disclaimer"></p>
+        </footer>
+      </section>
+
+      <!-- VIEW 6: SETTINGS -->
+      <section id="view-settings" class="view hidden" aria-labelledby="settings-heading">
+        <div class="page-intro">
+          <h2 id="settings-heading" class="section-page-title">Settings</h2>
+          <p class="page-subtitle">
+            Manage appearance, sample data, local JSON backups, or clear stored notes.
+          </p>
+        </div>
+
+        <div class="card-list">
+          <div class="card form-stack">
+            <div class="card-header-row">
+              <h3 class="card-title">Appearance</h3>
+              <button id="btn-toggle-theme" type="button" class="secondary-btn" aria-pressed="false">
+                Switch to Dark Mode
+              </button>
+            </div>
+            <p id="theme-status-label" class="page-subtitle">Light mode is active.</p>
+          </div>
+
+          <div class="card form-stack">
+            <h3 class="card-title">Sample Data ("S.T.")</h3>
+            <p class="page-subtitle">
+              Load clearly fake sample goals, observations, and a question for student S.T., or remove only those sample items while keeping any notes you added.
+            </p>
+            <div class="settings-btn-row">
+              <button id="btn-clear-sample" type="button" class="text-danger-btn">
+                Clear Sample Data
+              </button>
+              <button id="btn-load-sample" type="button" class="secondary-action-btn">
+                Load Sample Data
+              </button>
+            </div>
+          </div>
+
+          <div class="card form-stack">
+            <h3 class="card-title">Local JSON Backup</h3>
+            <p class="page-subtitle">
+              Export all goals, observations, questions, and settings to a JSON file, or restore a backup from this device.
+            </p>
+            <div class="settings-btn-row">
+              <button id="btn-export-json" type="button" class="secondary-action-btn">
+                Export JSON Backup
+              </button>
+              <button id="btn-import-json" type="button" class="secondary-action-btn">
+                Import JSON Backup
+              </button>
+              <input
+                id="input-import-json"
+                type="file"
+                accept="application/json,.json"
+                class="sr-only"
+                aria-label="Choose JSON backup file"
+              />
+            </div>
+          </div>
+
+          <div class="card form-stack danger-zone-card">
+            <h3 class="card-title">Clear All Local Data</h3>
+            <p class="page-subtitle">
+              Permanently erase every goal, observation, question, and setting stored in this browser. Requires two confirmations.
+            </p>
+            <button id="btn-clear-all" type="button" class="danger-action-btn">
+              Clear All Data
+            </button>
+          </div>
+
+          <div class="card form-stack">
+            <h3 class="card-title">IEP-Team Disclaimer</h3>
+            <p id="settings-disclaimer-text" class="page-subtitle"></p>
+          </div>
+        </div>
+
+      </section>
+    </main>
+
+    <footer class="app-privacy-footer" role="note">
+      <p>100% private — your notes stay on your device and are never uploaded.</p>
+    </footer>
+
+    <!-- Bottom Tab Navigation -->
+    <nav id="bottom-nav" class="bottom-nav" aria-label="Primary sections">
+      <button id="nav-tab-observe" type="button" class="bottom-nav-btn active" aria-current="page">
+        <span class="bottom-nav-icon" aria-hidden="true">+</span>
+        <span>Observe</span>
+      </button>
+      <button id="nav-tab-summary" type="button" class="bottom-nav-btn">
+        <span class="bottom-nav-icon" aria-hidden="true">&#9776;</span>
+        <span>By Goal</span>
+      </button>
+      <button id="nav-tab-questions" type="button" class="bottom-nav-btn">
+        <span class="bottom-nav-icon" aria-hidden="true">?</span>
+        <span>Questions</span>
+      </button>
+      <button id="nav-tab-goals" type="button" class="bottom-nav-btn">
+        <span class="bottom-nav-icon" aria-hidden="true">&#9733;</span>
+        <span>Goals</span>
+      </button>
+      <button id="nav-tab-pdf" type="button" class="bottom-nav-btn">
+        <span class="bottom-nav-icon" aria-hidden="true">&#128196;</span>
+        <span>PDF</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Status Snackbar -->
+  <div id="snackbar" class="snackbar hidden" role="status" aria-live="polite" aria-atomic="true">
+    <span id="snackbar-msg" class="snackbar-msg"></span>
+  </div>
+
+  <!-- Confirm Delete Modal -->
+  <div
+    id="confirm-delete-modal"
+    class="modal-backdrop hidden"
+    role="alertdialog"
+    aria-modal="true"
+    aria-labelledby="confirm-delete-title"
+    aria-describedby="confirm-delete-body"
+  >
+    <div class="modal-card">
+      <h2 id="confirm-delete-title" class="modal-title">Delete item?</h2>
+      <p id="confirm-delete-body" class="modal-body"></p>
+      <div class="modal-actions">
+        <button id="btn-cancel-delete" type="button" class="secondary-action-btn">Cancel</button>
+        <button id="btn-confirm-delete" type="button" class="danger-action-btn">Yes, Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Double-Confirm Clear All Data Modal -->
+  <div
+    id="clear-all-modal"
+    class="modal-backdrop hidden"
+    role="alertdialog"
+    aria-modal="true"
+    aria-labelledby="clear-all-title"
+    aria-describedby="clear-all-body"
+  >
+    <div class="modal-card">
+      <h2 id="clear-all-title" class="modal-title">Clear all local data?</h2>
+      <p id="clear-all-body" class="modal-body"></p>
+      <div class="modal-actions">
+        <button id="btn-clear-all-cancel" type="button" class="secondary-action-btn">Cancel</button>
+        <button id="btn-clear-all-next" type="button" class="danger-action-btn">Continue</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- First-Launch IEP-Team Disclaimer Modal -->
+  <div
+    id="disclaimer-modal"
+    class="modal-backdrop hidden"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="disclaimer-modal-title"
+    aria-describedby="disclaimer-modal-body"
+  >
+    <div class="modal-card">
+      <h2 id="disclaimer-modal-title" class="modal-title">Welcome to IEP Meeting Prep</h2>
+      <p id="disclaimer-modal-body" class="modal-body"></p>
+      <p class="modal-privacy-note">
+        Privacy: store student initials only (never full names, birthdates, ID numbers, or school names). All notes stay on this device.
+      </p>
+      <button id="btn-accept-disclaimer" type="button" class="primary-btn">
+        I Understand &mdash; Continue
+      </button>
+    </div>
+  </div>
+
+  <script src="./vendor/jspdf.umd.min.js"></script>
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
