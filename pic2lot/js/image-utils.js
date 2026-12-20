@@ -1,5 +1,5 @@
 /**
- * Client-side image compression for Antique Lister.
+ * Client-side image compression for Pic2Lot.
  * Resizes uploaded/captured photos to max 1200px on the longest edge
  * and encodes as JPEG (~0.8 quality) before storing in IndexedDB.
  */

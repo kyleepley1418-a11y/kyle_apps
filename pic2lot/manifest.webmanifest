@@ -1,7 +1,7 @@
 {
-  "name": "Antique Lister",
-  "short_name": "Antique Lister",
-  "description": "Snap photos of antiques, draft Whatnot listings with Gemini Vision, and export Whatnot-ready CSV batches.",
+  "name": "Pic2Lot",
+  "short_name": "Pic2Lot",
+  "description": "Snap photos, AI-draft listings, and export for Whatnot.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

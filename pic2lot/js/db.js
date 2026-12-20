@@ -1,6 +1,7 @@
 /**
- * Antique Lister — Local Storage & IndexedDB Layer
+ * Pic2Lot — Local Storage & IndexedDB Layer
  * - Photos & items live in IndexedDB (`antique-lister-db`) to avoid localStorage size limits.
+ *   The original database and localStorage keys are kept so existing inventory survives the rename.
  * - API key & device preferences live ONLY in localStorage (never included in JSON batch exports).
  */
 
@@ -226,7 +227,7 @@ export async function clearAllItems() {
 export async function exportJsonBatch(items) {
   const settings = getSettings();
   return {
-    app: 'Antique Lister',
+    app: 'Pic2Lot',
     schemaVersion: 1,
     exportedFromDevice: settings.deviceTag,
     exportedAt: new Date().toISOString(),

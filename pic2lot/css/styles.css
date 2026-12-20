@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Antique Lister — Mobile-First Accessible Theme
+   Pic2Lot — Mobile-First Accessible Theme
    Warm parchment + espresso/brass palette, crisp contrast, large tap targets.
    ========================================================================== */
 
@@ -149,6 +149,18 @@ label:focus-visible {
   display: flex;
   flex-direction: column;
   gap: 14px;
+}
+
+.app-privacy-footer {
+  padding: 8px 16px 12px;
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  text-align: center;
+  line-height: 1.4;
+}
+
+.app-privacy-footer p {
+  margin: 0;
 }
 
 .view {

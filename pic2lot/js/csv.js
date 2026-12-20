@@ -1,5 +1,5 @@
 /**
- * Whatnot US Bulk Import CSV Generator for Antique Lister.
+ * Whatnot US Bulk Import CSV Generator for Pic2Lot.
  * Produces UTF-8 RFC 4180 CSV matching Whatnot's bulk import columns.
  */
 
