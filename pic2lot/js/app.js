@@ -1,5 +1,5 @@
 /**
- * Antique Lister — Application Controller
+ * Pic2Lot — Application Controller
  * V1 workflow: Snap/Upload (1-3 compressed photos) -> AI Draft (Gemini Vision) ->
  * Review/Verify -> Export Whatnot CSV + Photos ZIP + Two-Phone JSON Merge.
  */
@@ -172,7 +172,7 @@ function refreshHeaderAndSettingsBadges() {
 
 function showView(name) {
   const views = {
-    inventory: [els.viewInventory, els.navInventory, 'Antique Lister'],
+    inventory: [els.viewInventory, els.navInventory, 'Pic2Lot'],
     capture: [els.viewCapture, els.navCapture, state.isEditingExisting ? 'Edit Item' : 'Capture Item'],
     export: [els.viewExport, els.navExport, 'Export & Merge'],
     settings: [els.viewSettings, els.navSettings, 'Settings'],
@@ -559,7 +559,7 @@ async function handleExportCsv() {
   const dateStr = new Date().toISOString().slice(0, 10);
   await downloadBlob(
     new Blob([csv], { type: 'text/csv;charset=utf-8' }),
-    `whatnot-antiques-${dateStr}.csv`,
+    `pic2lot-whatnot-${dateStr}.csv`,
     'Whatnot CSV export'
   );
   showSnackbar(`Exported ${selected.length} items to CSV`);
@@ -592,7 +592,7 @@ async function handleExportZip() {
 
   const zipBlob = buildZipBlob(files);
   const dateStr = new Date().toISOString().slice(0, 10);
-  await downloadBlob(zipBlob, `antique-lister-photos-${dateStr}.zip`, 'Antique Lister photos ZIP');
+  await downloadBlob(zipBlob, `pic2lot-photos-${dateStr}.zip`, 'Pic2Lot photos ZIP');
   showSnackbar(`Downloaded ZIP with ${files.length} photos`);
 }
 
@@ -603,8 +603,8 @@ async function handleExportJson() {
   const tag = getSettings().deviceTag;
   await downloadBlob(
     new Blob([JSON.stringify(payload)], { type: 'application/json' }),
-    `antique-lister-batch-${tag}-${dateStr}.json`,
-    'Antique Lister JSON batch'
+    `pic2lot-batch-${tag}-${dateStr}.json`,
+    'Pic2Lot JSON batch'
   );
   showSnackbar(`Exported ${all.length} items to JSON batch`);
 }
@@ -827,5 +827,5 @@ async function init() {
 }
 
 init().catch((err) => {
-  console.error('Antique Lister init failed:', err);
+  console.error('Pic2Lot init failed:', err);
 });

@@ -27,7 +27,7 @@ function makeSamplePhotoDataUrl(bgHex, accentHex, title, subtitle) {
 
   ctx.fillStyle = '#e5e7eb';
   ctx.font = '22px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
-  ctx.fillText('SAMPLE PHOTO — ANTIQUE LISTER', 400, 520);
+  ctx.fillText('SAMPLE PHOTO — PIC2LOT', 400, 520);
 
   return canvas.toDataURL('image/jpeg', 0.8);
 }

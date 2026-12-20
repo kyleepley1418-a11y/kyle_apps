@@ -1,11 +1,11 @@
 /**
- * Service Worker for Antique Lister
- * Uses its own cache prefix (`antique-lister-`) so it never deletes
+ * Service Worker for Pic2Lot
+ * Uses its own cache prefix (`pic2lot-`) so it never deletes
  * other apps' caches when hosted together under kyle_apps.
  */
 
-const CACHE_PREFIX = 'antique-lister-';
-const CACHE_NAME = 'antique-lister-v2';
+const CACHE_PREFIX = 'pic2lot-';
+const CACHE_NAME = 'pic2lot-v1';
 
 const APP_SHELL_ASSETS = [
   './',
