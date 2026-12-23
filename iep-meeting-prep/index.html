@@ -4,14 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#183446" />
-  <meta name="description" content="Offline-first personal observation tool and one-page summary builder for IEP meetings. All data stays locally on your device." />
-  <meta property="og:title" content="IEP Meeting Prep" />
-  <meta property="og:description" content="Offline-first IEP meeting organizer with one-page PDF export. Notes stay on your device." />
+  <meta name="description" content="Free offline-first IEP meeting prep tool: log quick observations, review goal trends, and print a one-page summary. 100% local in your browser." />
+  <meta property="og:site_name" content="IEP Meeting Prep" />
+  <meta property="og:title" content="IEP Meeting Prep — Free Beta" />
+  <meta property="og:description" content="Log quick observations and generate a clean, print-ready one-page IEP meeting summary. 100% private in your browser — no login or cloud." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://kyleepley1418-a11y.github.io/kyle_apps/iep-meeting-prep/" />
+  <meta property="og:image" content="https://kyleepley1418-a11y.github.io/kyle_apps/iep-meeting-prep/icons/icon-512.png" />
   <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="IEP Meeting Prep" />
-  <meta name="twitter:description" content="Offline-first IEP meeting organizer with one-page PDF export. Notes stay on your device." />
+  <meta name="twitter:title" content="IEP Meeting Prep — Free Beta" />
+  <meta name="twitter:description" content="Log quick observations and generate a clean, print-ready one-page IEP meeting summary. 100% private in your browser." />
+  <meta name="twitter:image" content="https://kyleepley1418-a11y.github.io/kyle_apps/iep-meeting-prep/icons/icon-512.png" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="IEP Prep" />
   <title>IEP Meeting Prep</title>
@@ -43,6 +46,17 @@
     </header>
 
     <main id="main-content" class="main-content" tabindex="-1">
+      <!-- Demo Mode Banner (auto-hidden once cleared) -->
+      <div id="demo-banner" class="demo-banner hidden no-print" role="region" aria-label="Demo mode notice">
+        <div class="demo-banner-text">
+          <strong>Demo Data Loaded ("S.T.")</strong>
+          <span>Explore with fictional examples — nothing leaves your browser.</span>
+        </div>
+        <button id="btn-banner-clear-demo" type="button" class="demo-clear-btn">
+          Clear Demo / Start Fresh
+        </button>
+      </div>
+
       <!-- VIEW 1: FAST OBSERVATION ENTRY -->
       <section id="view-observe" class="view active" aria-labelledby="observe-heading">
         <div class="page-intro">
@@ -99,10 +113,10 @@
             </div>
           </fieldset>
 
-          <!-- Behavior or skill observed -->
+          <!-- Trigger / Context -->
           <div class="form-field">
             <label for="obs-behavior-input" class="field-label">
-              Behavior or Skill Observed <span aria-hidden="true">*</span>
+              Behavior, Trigger / Context <span aria-hidden="true">*</span>
             </label>
             <input
               id="obs-behavior-input"
@@ -110,7 +124,7 @@
               class="text-input"
               maxlength="160"
               required
-              placeholder="Short description (e.g., Read 2 paragraphs smoothly)"
+              placeholder="e.g., Read 2 paragraphs smoothly after visual line cue"
             />
           </div>
 
@@ -128,17 +142,17 @@
             <div id="obs-rating-group" class="rating-grid" role="group" aria-label="Rating from 1 to 5"></div>
           </fieldset>
 
-          <!-- Optional Notes -->
+          <!-- Optional Outcome / Notes -->
           <div class="form-field">
             <label for="obs-notes-input" class="field-label">
-              Notes <span class="hint-inline">(optional)</span>
+              Outcome / Notes <span class="hint-inline">(optional)</span>
             </label>
             <textarea
               id="obs-notes-input"
               class="text-input notes-textarea"
               rows="2"
               maxlength="300"
-              placeholder="Supports used, context, or what helped..."
+              placeholder="What happened next, supports used, or what helped..."
             ></textarea>
           </div>
 
@@ -199,9 +213,12 @@
 
         <div id="grouped-goals-container" class="card-list" aria-live="polite"></div>
 
-        <div class="summary-pdf-cta">
+        <div class="summary-pdf-cta no-print">
           <button id="btn-quick-pdf" type="button" class="primary-btn">
             Create One-Page Summary PDF
+          </button>
+          <button id="btn-print-from-goals" type="button" class="secondary-action-btn">
+            Print Summary
           </button>
         </div>
 
@@ -362,9 +379,14 @@
             Loading summary preview...
           </div>
 
-          <button id="btn-generate-pdf" type="button" class="primary-btn">
-            One-Tap Create &amp; Share / Download PDF
-          </button>
+          <div class="summary-pdf-cta no-print">
+            <button id="btn-generate-pdf" type="button" class="primary-btn">
+              One-Tap Create &amp; Share / Download PDF
+            </button>
+            <button id="btn-print-summary" type="button" class="secondary-action-btn">
+              Print One-Page Summary
+            </button>
+          </div>
         </div>
 
         <footer class="iep-footer" role="note">
@@ -399,10 +421,10 @@
             </p>
             <div class="settings-btn-row">
               <button id="btn-clear-sample" type="button" class="text-danger-btn">
-                Clear Sample Data
+                Clear Demo / Start Fresh
               </button>
               <button id="btn-load-sample" type="button" class="secondary-action-btn">
-                Load Sample Data
+                Load Demo Data
               </button>
             </div>
           </div>
@@ -440,6 +462,22 @@
           </div>
 
           <div class="card form-stack">
+            <h3 class="card-title">Beta Feedback</h3>
+            <p class="page-subtitle">
+              Spotted a bug or have an idea that would make IEP meetings easier? Share quick feedback.
+            </p>
+            <!-- TODO: Replace placeholder URL below with your Google Form URL -->
+            <a
+              class="secondary-action-btn feedback-btn"
+              href="https://forms.gle/YOUR_GOOGLE_FORM_ID"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Give Beta Feedback
+            </a>
+          </div>
+
+          <div class="card form-stack">
             <h3 class="card-title">IEP-Team Disclaimer</h3>
             <p id="settings-disclaimer-text" class="page-subtitle"></p>
           </div>
@@ -448,8 +486,17 @@
       </section>
     </main>
 
-    <footer class="app-privacy-footer" role="note">
-      <p>100% private — your notes stay on your device and are never uploaded.</p>
+    <footer class="app-privacy-footer no-print" role="note">
+      <p>100% private — stored in your browser's localStorage and never uploaded.</p>
+      <!-- TODO: Replace placeholder URL below with your Google Form URL -->
+      <p>
+        <a
+          class="feedback-link"
+          href="https://forms.gle/YOUR_GOOGLE_FORM_ID"
+          target="_blank"
+          rel="noopener noreferrer"
+        >Give Beta Feedback</a>
+      </p>
     </footer>
 
     <!-- Bottom Tab Navigation -->

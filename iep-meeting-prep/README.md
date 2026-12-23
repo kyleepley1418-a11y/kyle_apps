@@ -1,6 +1,6 @@
 # IEP Meeting Prep
 
-Offline-first personal observation logger and one-page meeting summary builder for parents and school staff. Stores all data locally on the device in IndexedDB (`iep-meeting-prep-db`) with zero accounts, zero cloud sync, and zero outside network calls.
+Offline-first personal observation logger and one-page meeting summary builder for parents and school staff. Stores all data locally in the browser via `localStorage` with zero accounts, zero logins, zero cloud sync, and zero outside network calls. Pre-loads realistic fictional `"S.T."` demo data on first visit with a one-click **Clear Demo / Start Fresh** button.
 
 > **Disclaimer:** These are personal observation notes to support discussion. They are not an official evaluation or part of the IEP record. All decisions belong to the full IEP team.
 

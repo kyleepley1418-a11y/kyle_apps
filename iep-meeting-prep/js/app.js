@@ -25,6 +25,7 @@ import {
   saveQuestion,
   deleteQuestion,
   loadSampleDataset,
+  hasSampleData,
   clearSampleData,
   exportAllData,
   importAllData,
@@ -149,6 +150,10 @@ const els = {
   themeStatusLabel: document.getElementById('theme-status-label'),
   btnClearSample: document.getElementById('btn-clear-sample'),
   btnLoadSample: document.getElementById('btn-load-sample'),
+  demoBanner: document.getElementById('demo-banner'),
+  btnBannerClearDemo: document.getElementById('btn-banner-clear-demo'),
+  btnPrintFromGoals: document.getElementById('btn-print-from-goals'),
+  btnPrintSummary: document.getElementById('btn-print-summary'),
   btnExportJson: document.getElementById('btn-export-json'),
   btnImportJson: document.getElementById('btn-import-json'),
   inputImportJson: document.getElementById('input-import-json'),
@@ -1018,6 +1023,12 @@ function registerServiceWorker() {
   }
 }
 
+async function refreshDemoBanner() {
+  if (!els.demoBanner) return;
+  const active = await hasSampleData();
+  els.demoBanner.classList.toggle('hidden', !active);
+}
+
 async function init() {
   els.obsFooterDisclaimer.textContent = IEP_DISCLAIMER;
   els.summaryFooterDisclaimer.textContent = IEP_DISCLAIMER;
@@ -1030,8 +1041,21 @@ async function init() {
   const savedTheme = await getSetting('theme', 'light');
   applyTheme(savedTheme);
 
+  // Pre-load realistic fictional demo data on first visit only
+  const demoInitialized = await getSetting('demoInitialized', false);
+  if (!demoInitialized) {
+    const existingGoals = await getAllGoals();
+    const existingObs = await getAllObservations();
+    if (existingGoals.length === 0 && existingObs.length === 0) {
+      await loadSampleDataset(buildSampleDataset(Date.now()));
+      await setSetting('lastInitials', 'S.T.');
+    }
+    await setSetting('demoInitialized', true);
+  }
+
   await renderGoalsList();
   await resetObsForm();
+  await refreshDemoBanner();
 
   // Navigation
   els.navTabObserve.addEventListener('click', async () => {
@@ -1140,6 +1164,12 @@ async function init() {
       showSnackbar('Could not build PDF');
     });
   });
+  if (els.btnPrintFromGoals) {
+    els.btnPrintFromGoals.addEventListener('click', () => window.print());
+  }
+  if (els.btnPrintSummary) {
+    els.btnPrintSummary.addEventListener('click', () => window.print());
+  }
   els.pdfInitialsSelect.addEventListener('change', () => {
     state.pdfFilter.initials = els.pdfInitialsSelect.value;
     refreshPdfPreview();
@@ -1178,13 +1208,22 @@ async function init() {
     await setSetting('theme', next);
   });
 
-  els.btnClearSample.addEventListener('click', async () => {
+  const handleClearDemo = async () => {
     const removed = await clearSampleData();
+    await setSetting('demoInitialized', true);
     await renderGoalsList();
     await resetObsForm();
     await renderQuestionsList();
-    showSnackbar(removed > 0 ? `Cleared ${removed} sample items` : 'No sample data to clear');
-  });
+    await renderGroupedSummary();
+    await refreshPdfPreview();
+    await refreshDemoBanner();
+    showSnackbar(removed > 0 ? 'Demo cleared — ready to start fresh!' : 'No demo data to clear');
+  };
+
+  els.btnClearSample.addEventListener('click', handleClearDemo);
+  if (els.btnBannerClearDemo) {
+    els.btnBannerClearDemo.addEventListener('click', handleClearDemo);
+  }
 
   els.btnLoadSample.addEventListener('click', async () => {
     await loadSampleDataset(buildSampleDataset(Date.now()));
@@ -1192,7 +1231,8 @@ async function init() {
     await renderGoalsList();
     await resetObsForm();
     await renderQuestionsList();
-    showSnackbar('Sample data loaded for S.T.');
+    await refreshDemoBanner();
+    showSnackbar('Demo data loaded for S.T.');
   });
 
   els.btnExportJson.addEventListener('click', handleExportJson);

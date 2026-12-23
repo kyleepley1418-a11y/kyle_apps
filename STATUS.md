@@ -2,6 +2,10 @@
 
 Newest entries first. Agents: add an entry after every build (see AGENTS.md).
 
+## 2026-12-23 — iep-meeting-prep
+- **What changed:** Prepared IEP Meeting Prep for free public beta: migrated storage from IndexedDB to 100% `localStorage`-only, auto-loaded fictional `"S.T."` demo data on first visit with a one-click **Clear Demo / Start Fresh** banner + Settings control, clarified Trigger/Context & Outcome/Notes fields, added crisp `@media print` one-page summary printing (`Print Summary` buttons), added `og:image`/`twitter:image` & `og:site_name` meta tags, ensured 16px mobile inputs, added **Give Beta Feedback** link placeholders (footer & Settings), and bumped service worker cache to `iep-meeting-prep-v7`.
+- **Live link:** https://kyleepley1418-a11y.github.io/kyle_apps/iep-meeting-prep/
+
 ## 2026-12-21 — mrs-shelbyes-pantry
 - **What changed:** Added the Mrs. Shelbye's Pantry PWA (rustic farmhouse pantry inventory, Gemini Vision multi-item photo scanner, permanent offline QR label & meal card maker with printable canvas PNG export, 2-phone Google Sheet Apps Script sync backend + README, and mobile/iOS Safari ergonomics with safe-area insets, 16px inputs, 44px+ touch targets, and Android/iOS install guidance). Service worker cache is `mrs-shelbyes-pantry-v2`.
 - **Live link:** https://kyleepley1418-a11y.github.io/kyle_apps/mrs-shelbyes-pantry/
