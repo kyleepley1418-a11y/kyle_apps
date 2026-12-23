@@ -61,6 +61,7 @@ const state = {
     initials: 'ALL',
   },
   theme: 'light',
+  feedbackType: 'Helpful',
   previousView: 'observe',
   clearAllStep: 0,
   pendingDeleteTarget: null,
@@ -178,6 +179,16 @@ const els = {
   disclaimerModal: document.getElementById('disclaimer-modal'),
   disclaimerModalBody: document.getElementById('disclaimer-modal-body'),
   btnAcceptDisclaimer: document.getElementById('btn-accept-disclaimer'),
+
+  feedbackModal: document.getElementById('feedback-modal'),
+  feedbackTypeGroup: document.getElementById('feedback-type-group'),
+  feedbackNoteInput: document.getElementById('feedback-note-input'),
+  btnSettingsFeedback: document.getElementById('btn-settings-feedback'),
+  btnFooterFeedback: document.getElementById('btn-footer-feedback'),
+  btnFeedbackShare: document.getElementById('btn-feedback-share'),
+  btnFeedbackCopy: document.getElementById('btn-feedback-copy'),
+  btnFeedbackSave: document.getElementById('btn-feedback-save'),
+  btnFeedbackClose: document.getElementById('btn-feedback-close'),
 };
 
 function todayLocalDateStr() {
@@ -1316,6 +1327,106 @@ async function init() {
     await setSetting('disclaimerAccepted', true);
     els.disclaimerModal.classList.add('hidden');
   });
+
+  // Quick In-App Feedback Modal (zero accounts, zero student data, zero dead links)
+  const buildFeedbackText = () => {
+    const note = (els.feedbackNoteInput?.value || '').trim();
+    const lines = [
+      `IEP Meeting Prep Beta Feedback`,
+      `Type: ${state.feedbackType}`,
+      note ? `Note: ${note}` : 'Note: (none)',
+      `Screen: ${state.previousView || 'observe'}`,
+    ];
+    return lines.join('\n');
+  };
+
+  const openFeedbackModal = () => {
+    if (!els.feedbackModal) return;
+    els.feedbackModal.classList.remove('hidden');
+    if (els.feedbackNoteInput) els.feedbackNoteInput.focus();
+  };
+
+  const closeFeedbackModal = () => {
+    if (!els.feedbackModal) return;
+    els.feedbackModal.classList.add('hidden');
+  };
+
+  if (els.btnSettingsFeedback) els.btnSettingsFeedback.addEventListener('click', openFeedbackModal);
+  if (els.btnFooterFeedback) els.btnFooterFeedback.addEventListener('click', openFeedbackModal);
+  if (els.btnFeedbackClose) els.btnFeedbackClose.addEventListener('click', closeFeedbackModal);
+  if (els.feedbackModal) {
+    els.feedbackModal.addEventListener('click', (e) => {
+      if (e.target === els.feedbackModal) closeFeedbackModal();
+    });
+  }
+
+  if (els.feedbackTypeGroup) {
+    els.feedbackTypeGroup.addEventListener('click', (e) => {
+      const chip = e.target.closest('.feedback-chip');
+      if (!chip) return;
+      state.feedbackType = chip.dataset.type || 'Helpful';
+      els.feedbackTypeGroup.querySelectorAll('.feedback-chip').forEach((c) => {
+        const active = c === chip;
+        c.classList.toggle('active', active);
+        c.setAttribute('aria-pressed', String(active));
+      });
+    });
+  }
+
+  if (els.btnFeedbackShare) {
+    els.btnFeedbackShare.addEventListener('click', async () => {
+      const text = buildFeedbackText();
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: 'IEP Meeting Prep Beta Feedback', text });
+          closeFeedbackModal();
+          showSnackbar('Thanks for sharing feedback!');
+          return;
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+        }
+      }
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(text);
+        showSnackbar('Feedback copied — paste it in a message or reply!');
+      } else {
+        showSnackbar('Select & copy your note to share.');
+      }
+    });
+  }
+
+  if (els.btnFeedbackCopy) {
+    els.btnFeedbackCopy.addEventListener('click', async () => {
+      const text = buildFeedbackText();
+      try {
+        if (navigator.clipboard?.writeText) {
+          await navigator.clipboard.writeText(text);
+          showSnackbar('Feedback copied!');
+        } else {
+          showSnackbar('Clipboard unavailable on this browser.');
+        }
+      } catch {
+        showSnackbar('Could not copy automatically.');
+      }
+    });
+  }
+
+  if (els.btnFeedbackSave) {
+    els.btnFeedbackSave.addEventListener('click', async () => {
+      const note = (els.feedbackNoteInput?.value || '').trim();
+      const saved = await getSetting('betaFeedbackNotes', []);
+      const list = Array.isArray(saved) ? saved : [];
+      list.unshift({
+        type: state.feedbackType,
+        note,
+        savedAt: new Date().toISOString(),
+      });
+      await setSetting('betaFeedbackNotes', list.slice(0, 50));
+      if (els.feedbackNoteInput) els.feedbackNoteInput.value = '';
+      closeFeedbackModal();
+      showSnackbar('Feedback note saved locally — thank you!');
+    });
+  }
 
   const disclaimerAccepted = await getSetting('disclaimerAccepted', false);
   if (!disclaimerAccepted) {

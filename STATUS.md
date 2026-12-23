@@ -3,6 +3,10 @@
 Newest entries first. Agents: add an entry after every build (see AGENTS.md).
 
 ## 2026-12-23 — iep-meeting-prep
+- **What changed:** Refreshed IEP Meeting Prep with a warm, calm, reassuring palette (soft alabaster `#F7F5F0`, warm white cards `#FFFEFC`, calming eucalyptus teal `#2A6B67`, supportive honey-amber `#B07D3A`, gentle terracotta `#B85143`), added iPhone notch `safe-area-inset-top` padding on `.top-bar`, replaced placeholder Google Form links with a functional in-app **Quick Beta Feedback** modal (mood chip + note, Share / Copy / Save Note — zero student data, zero dead links), updated manifest theme colors, and bumped service worker cache to `iep-meeting-prep-v8`.
+- **Live link:** https://kyleepley1418-a11y.github.io/kyle_apps/iep-meeting-prep/
+
+## 2026-12-23 — iep-meeting-prep (beta prep)
 - **What changed:** Prepared IEP Meeting Prep for free public beta: migrated storage from IndexedDB to 100% `localStorage`-only, auto-loaded fictional `"S.T."` demo data on first visit with a one-click **Clear Demo / Start Fresh** banner + Settings control, clarified Trigger/Context & Outcome/Notes fields, added crisp `@media print` one-page summary printing (`Print Summary` buttons), added `og:image`/`twitter:image` & `og:site_name` meta tags, ensured 16px mobile inputs, added **Give Beta Feedback** link placeholders (footer & Settings), and bumped service worker cache to `iep-meeting-prep-v7`.
 - **Live link:** https://kyleepley1418-a11y.github.io/kyle_apps/iep-meeting-prep/
 

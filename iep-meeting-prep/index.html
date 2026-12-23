@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#183446" />
+  <meta name="theme-color" content="#2A6B67" />
   <meta name="description" content="Free offline-first IEP meeting prep tool: log quick observations, review goal trends, and print a one-page summary. 100% local in your browser." />
   <meta property="og:site_name" content="IEP Meeting Prep" />
   <meta property="og:title" content="IEP Meeting Prep — Free Beta" />
@@ -464,17 +464,11 @@
           <div class="card form-stack">
             <h3 class="card-title">Beta Feedback</h3>
             <p class="page-subtitle">
-              Spotted a bug or have an idea that would make IEP meetings easier? Share quick feedback.
+              Spot a bug or have an idea that would make IEP meetings calmer and easier? Send quick feedback in seconds — never includes student notes or initials.
             </p>
-            <!-- TODO: Replace placeholder URL below with your Google Form URL -->
-            <a
-              class="secondary-action-btn feedback-btn"
-              href="https://forms.gle/YOUR_GOOGLE_FORM_ID"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Give Beta Feedback
-            </a>
+            <button id="btn-settings-feedback" type="button" class="secondary-action-btn feedback-btn">
+              Give Quick Feedback
+            </button>
           </div>
 
           <div class="card form-stack">
@@ -488,14 +482,10 @@
 
     <footer class="app-privacy-footer no-print" role="note">
       <p>100% private — stored in your browser's localStorage and never uploaded.</p>
-      <!-- TODO: Replace placeholder URL below with your Google Form URL -->
       <p>
-        <a
-          class="feedback-link"
-          href="https://forms.gle/YOUR_GOOGLE_FORM_ID"
-          target="_blank"
-          rel="noopener noreferrer"
-        >Give Beta Feedback</a>
+        <button id="btn-footer-feedback" type="button" class="feedback-link-btn">
+          Give Quick Feedback
+        </button>
       </p>
     </footer>
 
@@ -563,6 +553,59 @@
       <div class="modal-actions">
         <button id="btn-clear-all-cancel" type="button" class="secondary-action-btn">Cancel</button>
         <button id="btn-clear-all-next" type="button" class="danger-action-btn">Continue</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick In-App Feedback Modal -->
+  <div
+    id="feedback-modal"
+    class="modal-backdrop hidden"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="feedback-modal-title"
+  >
+    <div class="modal-card">
+      <h2 id="feedback-modal-title" class="modal-title">Quick Beta Feedback</h2>
+      <p class="modal-body">
+        How did IEP Meeting Prep feel to use? Feedback never includes student notes or initials.
+      </p>
+
+      <div id="feedback-type-group" class="feedback-chips" role="group" aria-label="Feedback type">
+        <button type="button" class="feedback-chip active" data-type="Helpful" aria-pressed="true">😊 Helpful</button>
+        <button type="button" class="feedback-chip" data-type="Confusing" aria-pressed="false">🤔 Confusing</button>
+        <button type="button" class="feedback-chip" data-type="Bug" aria-pressed="false">🐞 Bug</button>
+        <button type="button" class="feedback-chip" data-type="Idea" aria-pressed="false">💡 Idea</button>
+      </div>
+
+      <div class="form-field">
+        <label for="feedback-note-input" class="field-label">
+          Short Note <span class="hint-inline">(optional)</span>
+        </label>
+        <textarea
+          id="feedback-note-input"
+          class="text-input notes-textarea"
+          rows="3"
+          maxlength="400"
+          placeholder="What felt easy, what felt confusing, or what would help before your next meeting?"
+        ></textarea>
+      </div>
+
+      <div class="feedback-actions">
+        <button id="btn-feedback-share" type="button" class="primary-btn">
+          Share / Send Feedback
+        </button>
+        <div class="feedback-secondary-row">
+          <button id="btn-feedback-copy" type="button" class="secondary-action-btn">
+            Copy Text
+          </button>
+          <button id="btn-feedback-save" type="button" class="secondary-action-btn">
+            Save Note
+          </button>
+        </div>
+        <button id="btn-feedback-close" type="button" class="secondary-btn">
+          Close
+        </button>
       </div>
     </div>
   </div>

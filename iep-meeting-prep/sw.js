@@ -4,7 +4,7 @@
  * Zero external network calls.
  */
 
-const CACHE_NAME = 'iep-meeting-prep-v7';
+const CACHE_NAME = 'iep-meeting-prep-v8';
 
 const APP_SHELL_ASSETS = [
   './',
