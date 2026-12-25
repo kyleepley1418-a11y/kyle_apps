@@ -2,6 +2,10 @@
 
 Newest entries first. Agents: add an entry after every build (see AGENTS.md).
 
+## 2026-12-24 — bot-office-v2
+- **What changed:** Published Phase 1 of Bot Office v2 (realistic PBR 3D virtual headquarters with Front Lobby, Command Center, Owner's Executive Office, Department Wings, and Break Room & Lounge; time-of-day & automatic seasonal theme engine; 1st-person / 3rd-person "Dad Bot" / Command Overview camera modes; WASD + mouse look on desktop and dual analog thumbsticks on mobile; Lite Mode toggle; white-label JSON config schemas and local mock adapters). Service worker cache is `bot-office-v2-v1`.
+- **Live link:** https://kyleepley1418-a11y.github.io/kyle_apps/bot-office-v2/
+
 ## 2026-12-23 — iep-meeting-prep
 - **What changed:** Refreshed IEP Meeting Prep with a warm, calm, reassuring palette (soft alabaster `#F7F5F0`, warm white cards `#FFFEFC`, calming eucalyptus teal `#2A6B67`, supportive honey-amber `#B07D3A`, gentle terracotta `#B85143`), added iPhone notch `safe-area-inset-top` padding on `.top-bar`, replaced placeholder Google Form links with a functional in-app **Quick Beta Feedback** modal (mood chip + note, Share / Copy / Save Note — zero student data, zero dead links), updated manifest theme colors, and bumped service worker cache to `iep-meeting-prep-v8`.
 - **Live link:** https://kyleepley1418-a11y.github.io/kyle_apps/iep-meeting-prep/
