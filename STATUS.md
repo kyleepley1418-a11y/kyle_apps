@@ -2,6 +2,10 @@
 
 Newest entries first. Agents: add an entry after every build (see AGENTS.md).
 
+## 2026-12-24 — bot-office-v2 (30-Bot Roster & Live Connector)
+- **What changed:** Integrated the full 30-bot roster (`Big Chief` + all 9 department teams with `reportsTo` chain of command) across the 3D office and 2nd-Floor Mezzanine, upgraded the Command Center Monitor Wall to a `3 × 10` grid showing all 30 bots with zero cutoff + Department Chiefs rollup, added Search & Department Filter pills in the Live Operations Roster, and added an optional device-only Status JSON / Action Webhook connector in Settings. Service worker cache bumped to `bot-office-v2-v6`.
+- **Live link:** https://kyleepley1418-a11y.github.io/kyle_apps/bot-office-v2/
+
 ## 2026-12-24 — bot-office-v2 (Phase 4)
 - **What changed:** Completed Phase 4 of Bot Office v2: interactive **Break Room Espresso Bar** (brew drinks to boost bot morale & log to Ops Feed), playable **Coffee Rush (15s)** mini-game with local high score, and **3 discoverable 3D HQ Easter Eggs** (Antique Brass Globe, Golden Espresso Mug, Secret Factory Blueprint) with a live **Secrets Found (0/3)** tracker in Settings. Service worker cache bumped to `bot-office-v2-v5`.
 - **Live link:** https://kyleepley1418-a11y.github.io/kyle_apps/bot-office-v2/
