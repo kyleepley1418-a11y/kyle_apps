@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'bot-office-v2-';
-const CACHE_NAME = 'bot-office-v2-v4';
+const CACHE_NAME = 'bot-office-v2-v5';
 
 const PRECACHE = [
   './',
