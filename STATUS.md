@@ -2,6 +2,10 @@
 
 Newest entries first. Agents: add an entry after every build (see AGENTS.md).
 
+## 2026-12-24 — bot-office-v2 (Phase 2 Architectural & Monitor Upgrade)
+- **What changed:** Replaced all interior glass partitions with solid painted drywall + baseboards; scaled Command Center Monitor Wall to `11.2m × 3.2m` (`1024×512` zero-cutoff fleet & ops feed); raised outer building to an `8.5m`-tall warehouse shell with steel trusses and an East Warehouse / Future Factory expansion bay; added comfy modern wall decor (walnut slat walls, framed art, floating shelves, throw pillows, rugs, floor lamp, whiteboard, indoor plants). Service worker cache bumped to `bot-office-v2-v3`.
+- **Live link:** https://kyleepley1418-a11y.github.io/kyle_apps/bot-office-v2/
+
 ## 2026-12-24 — bot-office-v2 (Phase 2)
 - **What changed:** Shipped Phase 2 of Bot Office v2: live 3D Command Center Monitor Wall (`LIVE FLEET STATUS` & `COMMAND OPS FEED` CanvasTextures), dynamic 3D bot status visors (`active` / `idle` / `paused` / `offline`), **Assign Task** + **Ping** + **Pause/Resume** controls in the Bot Inspector, **Live Operations Roster** drawer in the HUD, and **double-tap-to-hold directional look around** (`Look-Around Active` indicator). Service worker cache bumped to `bot-office-v2-v2`.
 - **Live link:** https://kyleepley1418-a11y.github.io/kyle_apps/bot-office-v2/
