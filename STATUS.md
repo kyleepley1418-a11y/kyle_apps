@@ -2,6 +2,10 @@
 
 Newest entries first. Agents: add an entry after every build (see AGENTS.md).
 
+## 2026-12-24 — bot-office-v2 (xAI Grok API + Per-Bot Grok Links)
+- **What changed:** Added `GrokAdapter` (`src/adapters/GrokAdapter.ts`) supporting direct browser-to-xAI Grok API calls (`grok-3-mini` / `grok-3` / `grok-2-latest`) using a device-only `localStorage` API key in Settings, plus per-bot **Grok Bot / Project URL** deep-links (`Open in Grok ↗`) and custom per-bot system prompt overrides inside `BotChatDrawer`. Service worker cache bumped to `bot-office-v2-v8`.
+- **Live link:** https://kyleepley1418-a11y.github.io/kyle_apps/bot-office-v2/
+
 ## 2026-12-24 — bot-office-v2 (56×40m Real Office, Live Bot Screens, Grok-Style Bots & Voice Chat)
 - **What changed:** Expanded the campus to a spacious `56m × 40m` real-office layout (`4m` main corridor, conference table, full kitchenette, `9m` warehouse ceiling + HVAC); gave every one of the 30 bots a full `2.2m` desk + ergonomic chair + live `256×128` monitor displaying their current task; redesigned all bots with a friendlier Grok-style rounded physique and glowing eyes; and added walk-up proximity **Chat** & **Voice Chat** (`BotChatDrawer` with Web Speech API mic + speech synthesis). Service worker cache bumped to `bot-office-v2-v7`.
 - **Live link:** https://kyleepley1418-a11y.github.io/kyle_apps/bot-office-v2/
