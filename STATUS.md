@@ -2,6 +2,10 @@
 
 Newest entries first. Agents: add an entry after every build (see AGENTS.md).
 
+## 2026-12-24 — bot-office-v2 (Phase 3)
+- **What changed:** Shipped Phase 3 of Bot Office v2: live **Owner's Executive Office Customizer** (desk finish, area rug, chair accent persisted locally), **Dad Bot & Family Bot Avatars** customizer (toggle, rename, recolor, and place family companions in any room), and a **walkable 2nd-Floor Steel Mezzanine & Staircase Overlook** (`4.2m` elevation above the East Warehouse bay). Service worker cache bumped to `bot-office-v2-v4`.
+- **Live link:** https://kyleepley1418-a11y.github.io/kyle_apps/bot-office-v2/
+
 ## 2026-12-24 — bot-office-v2 (Phase 2 Architectural & Monitor Upgrade)
 - **What changed:** Replaced all interior glass partitions with solid painted drywall + baseboards; scaled Command Center Monitor Wall to `11.2m × 3.2m` (`1024×512` zero-cutoff fleet & ops feed); raised outer building to an `8.5m`-tall warehouse shell with steel trusses and an East Warehouse / Future Factory expansion bay; added comfy modern wall decor (walnut slat walls, framed art, floating shelves, throw pillows, rugs, floor lamp, whiteboard, indoor plants). Service worker cache bumped to `bot-office-v2-v3`.
 - **Live link:** https://kyleepley1418-a11y.github.io/kyle_apps/bot-office-v2/
