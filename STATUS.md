@@ -2,6 +2,10 @@
 
 Newest entries first. Agents: add an entry after every build (see AGENTS.md).
 
+## 2026-12-24 — bot-office-v2 (56×40m Real Office, Live Bot Screens, Grok-Style Bots & Voice Chat)
+- **What changed:** Expanded the campus to a spacious `56m × 40m` real-office layout (`4m` main corridor, conference table, full kitchenette, `9m` warehouse ceiling + HVAC); gave every one of the 30 bots a full `2.2m` desk + ergonomic chair + live `256×128` monitor displaying their current task; redesigned all bots with a friendlier Grok-style rounded physique and glowing eyes; and added walk-up proximity **Chat** & **Voice Chat** (`BotChatDrawer` with Web Speech API mic + speech synthesis). Service worker cache bumped to `bot-office-v2-v7`.
+- **Live link:** https://kyleepley1418-a11y.github.io/kyle_apps/bot-office-v2/
+
 ## 2026-12-24 — bot-office-v2 (30-Bot Roster & Live Connector)
 - **What changed:** Integrated the full 30-bot roster (`Big Chief` + all 9 department teams with `reportsTo` chain of command) across the 3D office and 2nd-Floor Mezzanine, upgraded the Command Center Monitor Wall to a `3 × 10` grid showing all 30 bots with zero cutoff + Department Chiefs rollup, added Search & Department Filter pills in the Live Operations Roster, and added an optional device-only Status JSON / Action Webhook connector in Settings. Service worker cache bumped to `bot-office-v2-v6`.
 - **Live link:** https://kyleepley1418-a11y.github.io/kyle_apps/bot-office-v2/
